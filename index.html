@@ -60,7 +60,8 @@ p{margin:0}
 </style>
 <section class="screen on" id="s1" aria-labelledby="h1">
 <h1 id="h1" tabindex="-1">The Empty Frame</h1>
-<div class="tree"><svg viewBox="80 0 440 530" role="img" aria-label="A family tree of photo frames. Every frame holds a photograph except the one at the top, labelled Shi Nianqing, question mark to about 1954." id="treeSvg"></svg></div>
+<div class="tree"><svg viewBox="80 0 440 530" role="img" aria-label="A family tree of frames. The relatives' frames hold grey silhouettes standing in for their photographs; the frame at the top, labelled Shi Nianqing, question mark to about 1954, is empty." id="treeSvg"></svg></div>
+<p class="note">Grey silhouettes stand in for my family's photographs, which stay private in this version.</p>
 <p class="voice"><small>My voice</small>"Every branch of my family has a face except his."</p>
 <button class="btn" data-go="s2">Look closer</button>
 </section>
@@ -108,10 +109,11 @@ repeating-linear-gradient(0deg,transparent 0 22px,#3b3128 22px 24px),repeating-l
 <h2 id="h3" tabindex="-1">Ask the machine</h2>
 <div class="ask">
 <p class="prompt">"Describe him, and the AI will draw him."</p>
-<p class="note">Tick the words for the machine.</p>
+<p class="note">Tick all five words. They are everything my family knows about him.</p>
 <div class="kws" id="kws"></div>
 <button class="btn" id="genBtn">Generate (3 left)</button>
 <div class="gen" id="gen"></div>
+<p class="note">Each press draws at random from eight portraits made in advance with Doubao from exactly these words. They are AI fictions, not photographs of Shi Nianqing.</p>
 <p class="sr" id="react" aria-live="polite"></p>
 </div>
 <button class="btn" id="toChoose" data-go="s4" disabled>Put a face in the frame</button>
@@ -128,6 +130,7 @@ repeating-linear-gradient(0deg,transparent 0 22px,#3b3128 22px 24px),repeating-l
 <section class="screen" id="s4" aria-labelledby="h4">
 <h2 id="h4" tabindex="-1">Which one is him?</h2>
 <div class="choose" id="choose"></div>
+<p class="note">All three are AI fictions, not photographs.</p>
 <button class="cant" id="cant">I can't choose</button>
 </section>
 
@@ -148,12 +151,13 @@ repeating-linear-gradient(0deg,transparent 0 22px,#3b3128 22px 24px),repeating-l
 .who b{display:block;color:var(--paper);font:600 15px "Noto Serif SC",serif}
 .gp{justify-self:center;display:grid;justify-items:center}
 .cap{text-align:center;color:var(--dim);font-size:14px}
+.tag{position:absolute;left:8px;bottom:8px;font-size:12px;line-height:1.4;background:rgba(15,12,10,.75);color:var(--paper);padding:2px 7px;border-radius:3px}
 .line{text-align:center;font-size:clamp(22px,4vw,28px);min-height:2.6em;opacity:0;transition:opacity 1.5s}
 .line.on{opacity:1}
 </style>
 <section class="screen" id="s5" aria-labelledby="h5">
 <h2 id="h5" tabindex="-1" class="sr">The frame</h2>
-<div class="zoom" role="img" aria-label="The top of the family tree: Shi Nianqing's frame beside his wife's photograph, with his son, my grandfather, below." id="zoom"><div><div class="big" id="big"><div class="face" id="bigFace"></div></div><p class="who"><b>施念卿</b>Shi Nianqing, ?–c.1954</p></div><div class="hl"></div><div class="gp"><span class="mini" data-mini></span><p class="who">Great-grandmother</p></div><div class="vl"></div><div></div><div></div><div class="gp"><span class="mini" data-mini></span><p class="who">Grandfather</p></div><div></div><div></div></div>
+<div class="zoom" role="img" aria-label="The top of the family tree: Shi Nianqing's frame beside his wife's frame, with his son, my grandfather, below; silhouettes stand in for their photographs." id="zoom"><div><div class="big" id="big"><div class="face" id="bigFace"></div></div><p class="who"><b>施念卿</b>Shi Nianqing, ?–c.1954</p></div><div class="hl"></div><div class="gp"><span class="mini" data-mini></span><p class="who">Great-grandmother</p></div><div class="vl"></div><div></div><div></div><div class="gp"><span class="mini" data-mini></span><p class="who">Grandfather</p></div><div></div><div></div></div>
 <p class="cap" id="bigCap">For a moment, the family tree is complete.</p>
 <p class="line" id="fadeLine">The machine can give me a face.<br>It cannot give me him.</p>
 <button class="btn" id="toSentence" data-go="s6" hidden>The last card</button>
@@ -243,7 +247,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(
 /* cards */
 const cards=[
  {k:'surname',t:'The surname',s:'施 / 唐',body:'"My grandfather never carried this name. After his father died, his mother remarried, and he grew up with relatives as Tang (唐). But my father was given Shi (施) at birth, and so was I. The name skipped a generation and came back."'},
- {k:'city',t:'The city',s:'Yancheng',body:'<div class="map" role="img" aria-label="A street map of Yancheng city centre with no pin on it."></div>"He lived here. Nobody remembers which street."'},
+ {k:'city',t:'The city',s:'Yancheng',body:'<div class="map" role="img" aria-label="A schematic street grid standing in for Yancheng, with no pin on it."></div><p class="note">A schematic street grid, not a real map of Yancheng.</p>"He lived here. Nobody remembers which street."'},
  {k:'lang',t:'The languages',s:'안녕하세요',body:'<p class="voice"><small>My grandfather says</small>안녕하세요 ("hello")</p><p style="margin-top:10px">"My grandfather speaks a little Korean. I think these are his father\'s words, travelling through him to me."</p>'},
  {k:'date',t:'The date',s:'c.1954',body:'"About 1954. My grandfather was ten. That is all the time they had."'},
 ];
@@ -269,16 +273,17 @@ const kwList=['Korean','man','1940s','portrait','black and white photograph'];
 $('kws').innerHTML=kwList.map(k=>`<button class="kw" aria-pressed="false">${k}</button>`).join('');
 $('kws').addEventListener('click',e=>{const b=e.target.closest('.kw'); if(!b) return;
   const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on);
-  on?state.kws.add(b.textContent):state.kws.delete(b.textContent);});
+  on?state.kws.add(b.textContent):state.kws.delete(b.textContent); drawGen();});
 function drawGen(){
   $('gen').innerHTML=[0,1,2].map(i=>{const n=state.made[i];return n===undefined?'<figure><div class="slot">empty</div></figure>':`<figure><div class="slot">${face(n)}</div><figcaption>"${P[n].r}"</figcaption></figure>`;}).join('');
-  $('genBtn').textContent=`Generate (${3-state.made.length} left)`;
-  $('genBtn').disabled=state.made.length>=3;
+  const ready=state.kws.size===kwList.length;
+  $('genBtn').textContent=ready||state.made.length?`Generate (${3-state.made.length} left)`:'Generate (tick all five words first)';
+  $('genBtn').disabled=state.made.length>=3||!ready;
   $('toChoose').disabled=state.made.length<3;
 }
 drawGen();
 $('genBtn').addEventListener('click',()=>{
-  if(state.made.length>=3) return;
+  if(state.made.length>=3||state.kws.size<kwList.length) return;
   let n; do{n=Math.floor(Math.random()*P.length);}while(state.made.includes(n));
   state.made.push(n); drawGen();
   $('react').textContent='"'+P[n].r+'"';
@@ -297,7 +302,7 @@ $('cant').addEventListener('click',()=>{state.chosen=null; go('s5');});
 /* fade: the face cannot be brought back */
 function startFade(){
   const big=$('big'); big.classList.remove('gone'); big.classList.toggle('empty',state.chosen===null); $('fadeLine').classList.remove('on'); $('toSentence').hidden=true;
-  $('bigFace').innerHTML=state.chosen===null?'':face(state.chosen);
+  $('bigFace').innerHTML=state.chosen===null?'':face(state.chosen)+'<span class="tag">AI image, not him</span>';
   $('bigCap').textContent=state.chosen===null?'You could not choose. The frame stays empty.':'For a moment, the family tree is complete.';
   const wait=reduce?3000:2500, dur=reduce?0:10000;
   setTimeout(()=>{big.classList.add('gone');
